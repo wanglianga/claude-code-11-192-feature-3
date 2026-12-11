@@ -1,0 +1,70 @@
+{
+  "title": "终点机位同机位两次安装叠看样本（碰歪前旧安装 / 补送新安装）",
+  "view": {
+    "width": 640,
+    "height": 360,
+    "positionMin": 0,
+    "positionMax": 1600,
+    "centerX": 320,
+    "centerY": 180
+  },
+  "calibration": "calibration.json",
+  "versions": {
+    "old": {
+      "file": "old.png",
+      "width": 2240,
+      "height": 360,
+      "label": "旧安装（摄像头碰歪前）"
+    },
+    "new": {
+      "file": "new.png",
+      "width": 2264,
+      "height": 360,
+      "label": "新安装（事后补送，左侧 24px 黑边）"
+    }
+  },
+  "points": [
+    {
+      "id": "frame-008",
+      "frame": 8,
+      "label": "FRAME 008 · 新旧齐备",
+      "kind": "dual",
+      "cell": 0,
+      "position": 0
+    },
+    {
+      "id": "frame-012",
+      "frame": 12,
+      "label": "FRAME 012 · 新旧齐备",
+      "kind": "dual",
+      "cell": 1,
+      "position": 520
+    },
+    {
+      "id": "frame-017",
+      "frame": 17,
+      "label": "FRAME 017 · 新旧齐备",
+      "kind": "dual",
+      "cell": 2,
+      "position": 1080
+    },
+    {
+      "id": "frame-024",
+      "frame": 24,
+      "label": "FRAME 024 · 新旧齐备（窗口拖到另一端）",
+      "kind": "dual",
+      "cell": 3,
+      "position": 1600
+    },
+    {
+      "id": "frame-032-new",
+      "frame": 32,
+      "label": "FRAME 032 · 仅新安装（缺旧画面）",
+      "kind": "single",
+      "singleVersion": "new",
+      "file": "new-only-f32.png",
+      "width": 560,
+      "height": 360
+    }
+  ]
+}

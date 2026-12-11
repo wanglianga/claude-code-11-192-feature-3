@@ -2,4 +2,7 @@ node_modules
 dist
 e2e/node_modules
 e2e/traffic.jsonl
+e2e/overlay-traffic.jsonl
 .git
+.fixture
+*.log

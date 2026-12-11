@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同机位两次安装判线叠看</title>
+<style>
+  body{font:16px system-ui,-apple-system,"Segoe UI",sans-serif;margin:1rem;color:#17253b;background:#f6f8fa}
+  h1{font-size:1.4rem}
+  h1 small{display:block;font-size:.62em;font-weight:400;color:#445;margin-top:.2rem}
+  .points{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .9rem}
+  .points button{padding:.35rem .65rem;cursor:pointer;margin:0}
+  .points button.active{outline:2px solid #0f6b5c;font-weight:700;background:#e3f5f1}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1rem;align-items:start}
+  #merged{width:100%;height:auto;background:#000;border:1px solid #1d2b3a;border-radius:4px;touch-action:none;cursor:grab;display:block}
+  #merged:active{cursor:grabbing}
+  .status{margin:.5rem 0 0;font-size:.92rem;line-height:1.5;color:#0b5c4f}
+  .status.warn{color:#8a4b00;font-weight:600}
+  .controls{display:flex;flex-direction:column;gap:.7rem;background:#f2f6f8;border:1px solid #d7e1e8;border-radius:6px;padding:.8rem}
+  label.ctrl{display:flex;flex-direction:column;gap:.25rem;font-weight:700;font-size:.95rem}
+  label.ctrl input[type=range]{width:100%;margin:.2rem 0}
+  .val{color:#0f6b5c;font-variant-numeric:tabular-nums}
+  .hint{font-size:.78rem;color:#66788a;font-weight:400;line-height:1.4}
+  .align{display:flex;gap:.45rem;align-items:flex-start;font-size:.88rem;font-weight:400;line-height:1.45}
+  #save{background:#0f6b5c;color:#fff;border:none;border-radius:6px;padding:.6rem .8rem;font-size:1rem;font-weight:700;cursor:pointer}
+  #save:disabled{background:#7fa8a1;opacity:.8;cursor:not-allowed}
+  #evidence{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:#0d1b2a;color:#7ef0d8;border-radius:4px;padding:.5rem .6rem;word-break:break-all;min-height:1.2em}
+  .budget{margin:0;font-size:.76rem;color:#5a6b7b;line-height:1.5}
+  #records{margin-top:1.2rem;border-top:1px dashed #b9c6d2;padding-top:.8rem}
+  #records h2{font-size:1.1rem}
+  .rec{border:1px solid #d7e1e8;border-left:4px solid #0f6b5c;border-radius:6px;padding:.55rem .75rem;margin:.5rem 0;background:#fbfdfe;font-size:.88rem;line-height:1.6}
+  code{background:#eef3f6;border-radius:3px;padding:.05rem .3rem}
+  @media (max-width:900px){.stage{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>终点机位 · 同机位两次安装叠看
+  <small>旧安装（碰歪前）old.png × 新安装（补送，带黑边）new.png；按两处红色地标对齐后叠合判线与轮缘</small>
+</h1>
+<div id="points" class="points" role="group" aria-label="叠看时点"></div>
+<div class="stage">
+  <div>
+    <canvas id="merged" width="640" height="360" aria-label="新旧画面叠合预览，可左右拖动移动观察窗口"></canvas>
+    <p id="status" class="status" role="status">正在加载叠看样本…</p>
+  </div>
+  <div class="controls">
+    <label class="ctrl">观察窗口位置 <span class="val"><span id="positionValue">0</span></span>
+      <input id="position" type="range" min="0" max="1600" value="0" aria-label="观察窗口位置（0 到 1600 原生像素）">
+      <span class="hint">也可直接在画面上左右拖动；范围 0–1600（原图原生像素）</span>
+    </label>
+    <label class="ctrl">新图可见比例 <span class="val"><span id="ratioValue">50%</span></span>
+      <input id="ratio" type="range" min="0" max="100" value="50" aria-label="新图可见比例（0 到 100 百分比）">
+      <span class="hint">0% 只看旧版，100% 只看新版，中间为透明叠合</span>
+    </label>
+    <label class="align"><input id="align" type="checkbox" checked> 按两处固定地标自动对齐（计算平移量并排除黑边）</label>
+    <button id="save" type="button">将同一点写入两版</button>
+    <output id="evidence" aria-live="polite"></output>
+    <p class="budget">叠看额外工作表面仅 #merged 640×360＝230,400 原生像素；一张完整原图上限 815,040。</p>
+  </div>
+</div>
+<section id="records" aria-label="叠看核对记录">
+  <h2>叠看核对记录 <span id="recordCount">0</span></h2>
+  <div id="recordList"><p class="hint">尚未写入同一点。</p></div>
+</section>
+<script type="module" src="overlay.js"></script>
+</body>
+</html>

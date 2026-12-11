@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { resetClips, type FrameResult } from './video';
 import { Review, ReceiptView, type Receipt } from './review';
+import { OverlayPanel } from './overlay/OverlayPanel';
 
 // 本轮给定的核对点（比赛帧，从 0 开始，24 帧/秒）。
 export const CHECKPOINTS = [8, 10, 12, 32, 46, 70];
@@ -90,6 +91,7 @@ export default function App() {
         </button>
       </nav>
       <Review point={point} round={round} frameCache={frameCache} onSign={sign} />
+      <OverlayPanel />
       <section aria-label="已签凭证">
         <h2>已签凭证（{receipts.length}）</h2>
         <button id="history" type="button" disabled={receipts.length === 0} onClick={() => setOpenReceiptId(receipts[0]?.id ?? null)}>
